@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YearKeep 2026 — your year, kept</title>
+<meta name="description" content="Build your own 2026 year-in-review from the moments that mattered, save it, and share one link. Stored in Netlify Database.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2317130e'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23ffb03a' font-family='Georgia'%3E26%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><span class="mark">26</span> YearKeep</a>
+  <nav><a href="#build">Build yours</a><a href="#wall">Recent years</a><a href="#how">How it works</a></nav>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Netlify Unwrapped · Week 2 · Year in review</p>
+      <h1>Your 2026,<br><em>kept.</em></h1>
+      <p class="lede">Streaming apps wrap your listening. Nobody wraps the year you actually lived.
+      Add the moments that mattered — shipped, learned, survived, celebrated — and YearKeep
+      turns them into a page worth sharing. Saved for real, in Netlify Database.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#build">Start my 2026</a>
+        <button class="btn ghost" id="demoBtn" type="button">See a sample year</button>
+      </div>
+      <p class="fineprint" id="storageNote">Checking storage…</p>
+    </div>
+    <aside class="preview" aria-label="Live preview of your recap">
+      <p class="preview-tag">Live preview</p>
+      <div id="previewCard"></div>
+    </aside>
+  </section>
+
+  <section id="build" class="builder">
+    <div class="builder-head">
+      <h2>Build your year</h2>
+      <p>Draft autosaves in this browser. Nothing is public until you press <strong>Save &amp; get my link</strong>.</p>
+    </div>
+    <form id="identity" class="identity" autocomplete="off">
+      <label>Your name<input id="fName" maxlength="60" placeholder="e.g. Iwan Syah" required></label>
+      <label>Handle <span>(optional)</span><input id="fHandle" maxlength="40" placeholder="wangtea"></label>
+      <label class="wide">Headline for your year<input id="fHeadline" maxlength="120" placeholder="The year I started shipping in public"></label>
+    </form>
+
+    <form id="momentForm" class="moment-form" autocomplete="off">
+      <label class="wide">Moment<input id="mTitle" maxlength="120" placeholder="Shipped my first app" required></label>
+      <label>Month<select id="mMonth"></select></label>
+      <label>Category<select id="mCategory"></select></label>
+      <label>Number <span>(optional)</span><input id="mValue" type="number" step="any" placeholder="12"></label>
+      <label>Number means<input id="mLabel" maxlength="40" placeholder="apps shipped"></label>
+      <label class="wide">One-line note<input id="mNote" maxlength="280" placeholder="What made it matter?"></label>
+      <label class="check"><input id="mHighlight" type="checkbox"> Highlight of the year</label>
+      <button class="btn primary" type="submit">Add moment</button>
+    </form>
+
+    <div id="momentList" class="moment-list"></div>
+
+    <div class="save-row">
+      <button class="btn big" id="saveBtn" type="button">Save &amp; get my link</button>
+      <p class="fineprint">Public link, no account. The browser that creates a recap is the only one that can delete it.</p>
+      <p id="saveMsg" role="status"></p>
+    </div>
+  </section>
+
+  <section id="wall" class="wall">
+    <h2>Recent years, kept</h2>
+    <p class="sub">Read straight back from Netlify Database — refresh and they are still here.</p>
+    <div id="wallGrid" class="wall-grid"><p class="fineprint">Loading…</p></div>
+  </section>
+
+  <section id="how" class="how">
+    <h2>How it works</h2>
+    <div class="how-grid">
+      <article><span>1</span><h3>You write the year</h3><p>Moments, months, numbers, highlights. Your draft never leaves this browser until you save.</p></article>
+      <article><span>2</span><h3>Netlify Database keeps it</h3><p>Saving writes your recap and every moment to managed Postgres via a Netlify Function. No account, no keys in the browser.</p></article>
+      <article><span>3</span><h3>One link, forever</h3><p>Your recap page reads back from the database on every visit — send it to anyone, come back in 2027, it is still your 2026.</p></article>
+    </div>
+  </section>
+</main>
+
+<main id="recapView" hidden></main>
+
+<footer>
+  <p>YearKeep 2026 — built for Netlify Unwrapped Week 2. Theme: year in review · Primitive: Netlify Database.</p>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>

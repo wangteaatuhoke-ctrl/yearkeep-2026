@@ -1,0 +1,1 @@
+{"dependencies":{"@netlify/database":"^2.0.4"},"description":"YearKeep 2026 — a year-in-review you build yourself, kept in Netlify Database.","engines":{"node":">=20.12.2"},"name":"yearkeep-2026","private":true,"scripts":{"dev":"node server.mjs","start":"node server.mjs","test":"node test/smoke.mjs"},"type":"module","version":"1.0.0"}

@@ -1,0 +1,24 @@
+# YearKeep 2026 — Netlify Unwrapped Week 2 (Track 2: year in review)
+# Primitive: Netlify Database (@netlify/database in package.json triggers
+# provisioning; migrations in netlify/database/migrations/ apply on deploy).
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+# Shareable recap URLs are rendered client-side from /api/recaps/:slug
+[[redirects]]
+  from = "/r/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    Cache-Control = "no-store"
