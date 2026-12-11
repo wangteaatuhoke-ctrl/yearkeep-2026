@@ -8,7 +8,7 @@ import { extname, join, normalize } from "node:path";
 import recaps from "./netlify/functions/recaps.mjs";
 import recap from "./netlify/functions/recap.mjs";
 
-const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml" };
+const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".mjs": "text/javascript", ".svg": "image/svg+xml" };
 const port = Number(process.env.PORT || 8888);
 
 const server = createServer(async (req, res) => {

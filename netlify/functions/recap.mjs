@@ -9,7 +9,9 @@ export default async (req, context) => {
       const recap = await store.get(slug);
       if (!recap) return json({ error: "No recap lives at this link." }, 404);
       const { edit_token_hash, ...publicRecap } = recap;
-      return json({ storage: storageMode, recap: publicRecap });
+      let community = null;
+      try { community = await store.community(); } catch (e) { console.error("community aggregate", e); }
+      return json({ storage: storageMode, recap: publicRecap, community });
     }
     if (req.method === "DELETE") {
       const recap = await store.get(slug);

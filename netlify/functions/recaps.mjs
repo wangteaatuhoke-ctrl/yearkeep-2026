@@ -5,7 +5,9 @@ import { json, newSlug, newToken, sha256, storageMode, store, validateRecap } fr
 export default async (req) => {
   try {
     if (req.method === "GET") {
-      return json({ storage: storageMode, recaps: await store.recent(12) });
+      let community = null;
+      try { community = await store.community(); } catch (e) { console.error("community aggregate", e); }
+      return json({ storage: storageMode, recaps: await store.recent(12), community });
     }
     if (req.method === "POST") {
       let body;
